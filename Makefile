@@ -14,7 +14,7 @@ CFLAGS  = -m68000 -Os -fomit-frame-pointer -ffreestanding -fno-builtin -fno-pic 
 
 OBJS = build/crt.o build/xemviewdata.o build/vd_core.o build/rt.o
 
-all: build/xemviewdata.library
+all: xemviewdata.library
 
 build:
 	mkdir -p build
@@ -28,7 +28,7 @@ build/%.o: src/%.c src/*.h | build
 build/xemviewdata.elf: $(OBJS) link.ld
 	$(LD) -m m68kelf -static -nostdlib -q -T link.ld -o $@ $(OBJS)
 
-build/xemviewdata.library: build/xemviewdata.elf tools/elf2hunk.py
+xemviewdata.library: build/xemviewdata.elf tools/elf2hunk.py
 	python3 tools/elf2hunk.py $< $@
 
 test: test/host_test
@@ -37,13 +37,13 @@ test: test/host_test
 test/host_test: test/host_test.c src/vd_core.c src/vd_core.h
 	gcc -O1 -g -Wall -Wextra -fsanitize=address,undefined -o $@ test/host_test.c src/vd_core.c
 
-check: build/xemviewdata.library test/host_dump
+check: xemviewdata.library test/host_dump
 	python3 test/emu_test.py
 
 test/host_dump: test/host_dump.c src/vd_core.c src/vd_core.h
 	gcc -O1 -o $@ test/host_dump.c src/vd_core.c
 
 clean:
-	rm -rf build test/host_test test/host_dump test/_stream.bin test/showcase.ppm
+	rm -rf build xemviewdata.library test/host_test test/host_dump test/_stream.bin test/showcase.ppm
 
 .PHONY: all test check clean

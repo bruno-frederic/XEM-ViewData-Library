@@ -22,7 +22,7 @@ from amitools.binfmt.BinFmt import BinFmt
 from amitools.binfmt.Relocate import Relocate
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname("build/")
+ROOT = os.path.dirname(HERE)
 LIB = os.environ.get("XLIB") or os.path.join(ROOT, "xemviewdata.library")
 HOSTDUMP = os.path.join(HERE, "host_dump")
 

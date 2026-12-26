@@ -174,7 +174,9 @@ You need a cross compiler and Python 3 (no Amiga NDK or SAS/C):
     python3 -m venv .venv && . .venv/bin/activate && pip install amitools machine68k
     make check      # runs the real library in a 68000 emulator
 
-(`make test` needs only a normal `gcc`.)
+(`make test` needs only a normal `gcc`. A ready-built `xemviewdata.library` is
+included in the top-level directory, so you only need the toolchain if you want
+to change the code. Rebuilding with `make` produces an identical file.)
 
 Layout:
 
